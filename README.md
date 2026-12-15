@@ -11,10 +11,9 @@ Features of this image
   * Follows [official installation](https://docs.mopidy.com/en/latest/installation/debian/) on top of [Debian](https://registry.hub.docker.com/_/debian/).
   * With backend extensions for:
       * [Mopidy-Spotify](https://docs.mopidy.com/en/latest/ext/backends/#mopidy-spotify) for **[Spotify](https://www.spotify.com/us/)** (Premium)
-      * [Mopidy-GMusic](https://docs.mopidy.com/en/latest/ext/backends/#mopidy-gmusic) for **[Google Play Music](https://play.google.com/music/listen)**
       * [Mopidy-SoundClound](https://docs.mopidy.com/en/latest/ext/backends/#mopidy-soundcloud) for **[SoundCloud](https://soundcloud.com/stream)**
       * [Mopidy-Pandora](https://github.com/rectalogic/mopidy-pandora) for **[Pandora](https://www.pandora.com/)**
-      * [Mopidy-YouTube](https://docs.mopidy.com/en/latest/ext/backends/#mopidy-youtube) for **[YouTube](https://www.youtube.com)**
+      * [Mopidy-YouTube](https://docs.mopidy.com/en/latest/ext/backends/#mopidy-youtube) for **[YouTube](https://www.youtube.com)** (using [yt-dlp](https://github.com/yt-dlp/yt-dlp))
   * With [Mopidy-Moped](https://docs.mopidy.com/en/latest/ext/web/#mopidy-moped) web extension.
   * Can run as any user and runs as UID/GID `84044` user inside the container by default (for security reasons).
 
@@ -95,8 +94,7 @@ Example to check it works:
         --user $UID:$GID \
         wernight/mopidy \
         mopidy \
-        -o spotify/username=USERNAME -o spotify/password=PASSWORD \
-        -o gmusic/username=USERNAME -o gmusic/password=PASSWORD \
+        -o spotify/client_id=CLIENT_ID -o spotify/client_secret=CLIENT_SECRET \
         -o soundcloud/auth_token=TOKEN
 
 Most arguments are optional (see some examples below):
@@ -141,12 +139,8 @@ A safer option if it's a concern, is using putting these passwords in a Mopidy c
     hostname = 0.0.0.0
 
     [spotify]
-    username=USERNAME
-    password=PASSWORD
-
-    [gmusic]
-    username=USERNAME
-    password=PASSWORD
+    client_id=CLIENT_ID
+    client_secret=CLIENT_SECRET
 
     [soundcloud]
     auth_token=TOKEN

@@ -6,15 +6,18 @@ verify_ssl = true
 [dev-packages]
 
 [packages]
-youtube-dl = "*"
-mopidy-iris = "*"
 mopidy-moped = "*"
-mopidy-gmusic = "*"
 mopidy-pandora = "*"
 mopidy-youtube = "*"
 mopidy-local = "*"
 mopidy-mpd = "*"
-pyopenssl = "*"
+yt-dlp = {extras = ["default"], version = "*"}
+# Mopidy itself and its GStreamer bindings come from Debian/apt.mopidy.com
+# packages (see Dockerfile). Pin the Python bindings to the versions shipped by
+# Debian trixie (python3-gi, python3-cairo) so that pip keeps the distro builds
+# instead of compiling newer ones from source.
+pygobject = "==3.50.0"
+pycairo = "==1.27.0"
 
 [requires]
-python_version = "3"
+python_version = "3.13"
